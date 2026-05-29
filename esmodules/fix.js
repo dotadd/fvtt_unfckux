@@ -60,21 +60,23 @@ async function fixGlobalSettings() {
 
     await game.settings.set("core","tokenDragPreview", false);
 
+    await game.settings.set("pf2e","minimumRulesUI", 2);
+
     // module settings below
-    if (game.modules.has("pf2e-tokens-characters")) {
+    if (game.modules.get("pf2e-tokens-characters")?.active) {
         await game.settings.set("pf2e-tokens-characters","galleryAccess", "USER.RolePlayer");
     }
 
-    if (game.modules.has("pf2e-see-simple-scale-statistics")) {
+    if (game.modules.get("pf2e-see-simple-scale-statistics")?.active) {
         await game.settings.set("pf2e-see-simple-scale-statistics","toggle-on", true);
     }
 
-    if (game.modules.has("pf2e-toolbelt")) {
+    if (game.modules.get("pf2e-toolbelt")?.active) {
         await game.settings.set("pf2e-toolbelt","betterMovement.teleport", false);
         // TODO: ADD KEYBIND
     }
 
-    if (game.modules.has("xdy-pf2e-workbench")) {
+    if (game.modules.get("xdy-pf2e-workbench")?.active) {
         await game.settings.set("xdy-pf2e-workbench","pauseImageNoSpin", true);
         await game.settings.set("xdy-pf2e-workbench","decreaseFrightenedConditionEachTurn", true);
         await game.settings.set("xdy-pf2e-workbench","applyPersistentDamage", true);
@@ -94,20 +96,20 @@ async function fixUserSettings() {
     await game.settings.set("core","unconstrainedMovement", true);
 
     // module settings below
-    if (game.modules.has("classic-ui")) {
+    if (game.modules.get("classic-ui")?.active) {
         await game.settings.set("classic-ui","tabs-on-top", false);
     }
 
-    if (game.modules.has("pf2e-hud")) {
+    if (game.modules.get("pf2e-hud")?.active) {
         await game.settings.set("pf2e-hud","time.enabled", false);
         await game.settings.set("pf2e-hud","token.activation", "disabled");
     }
 
-    if (game.modules.has("pf2e-toolbelt")) {
+    if (game.modules.get("pf2e-toolbelt")?.active) {
         await game.settings.set("pf2e-toolbelt","betterMovement.history", true);
     }
 
-    if (game.modules.has("custom-css")) {
+    if (game.modules.get("custom-css")?.active) {
         await game.settings.set("custom-css","userStylesheet", cssData);
     }
 }
