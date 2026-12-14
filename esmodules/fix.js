@@ -114,6 +114,35 @@ async function fixUserSettings() {
     }
 }
 
+Hooks.on("setup", () => {
+    const tabs = [
+        {"name": "chat", "editable": []},
+        {"name": "combat", "editable": []},
+        {"name": "scenes", "editable": [{"modifiers": ["Control"], "key": "Digit3"}]},
+        {"name": "placeables", "editable": []},
+        {"name": "actors", "editable": [{"modifiers": ["Control"], "key": "Digit1"}]},
+        {"name": "items", "editable": [{"modifiers": ["Control"], "key": "Digit2"}]},
+        {"name": "journal", "editable": [{"modifiers": ["Control"], "key": "Digit4"}]},
+        {"name": "macros", "editable": []},
+        {"name": "playlists", "editable": []},
+        {"name": "compendium", "editable": [{"modifiers": ["Control"], "key": "Digit5"}]},
+        {"name": "settings", "editable": []},
+    ]
+
+    tabs.forEach( (tab) => {
+        game.keybindings.register("fvtt_unfckux", `tab-${tab.name}`, {
+            name: `Open ${tab.name} tab`,
+            hint: `Switch the right-hand sidebar to the ${tab.name} tab`,
+            editable: tab.editable,
+            onDown: async () => {
+                await foundry.ui.sidebar.changeTab(tab.name, "primary");
+                return true;
+            },
+        });
+    });
+});
+
+
 Hooks.once("init", () => {
     const mod = game.modules.get("fvtt_unfckux");
     mod.api = {
